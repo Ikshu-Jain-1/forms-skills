@@ -1,3 +1,4 @@
+```
 ---
 name: create-form
 description: >
@@ -114,6 +115,26 @@ Read `form/<form-name>.form.json`.
 ### Step 2: Add/modify fields
 Use valid field types from [references/field-types.md](references/field-types.md).
 
+**IMPORTANT:**  
+- **Signature fields:**  
+  When the user requests a signature field (e.g., "signature", "capture signature", "sign here"), use the correct field type and resource type for signature capture.  
+  - `fieldType`: `"signature"`
+  - `sling:resourceType`: `"core/fd/components/form/signature/v1/signature"`
+  - Do **not** use a text input for signature fields.
+
+#### Example — Signature field:
+```json
+"signature": {
+  "jcr:primaryType": "nt:unstructured",
+  "sling:resourceType": "core/fd/components/form/signature/v1/signature",
+  "fieldType": "signature",
+  "name": "signature",
+  "jcr:title": "Signature",
+  "required": true,
+  "colspan": "12"
+}
+```
+
 ### Step 3: Validate
 ```bash
 form-validate <path-to-form.json>
@@ -202,6 +223,19 @@ Minimal form.json root:
 }
 ```
 
+### Signature field (capture panel):
+```json
+"signature": {
+  "jcr:primaryType": "nt:unstructured",
+  "sling:resourceType": "core/fd/components/form/signature/v1/signature",
+  "fieldType": "signature",
+  "name": "signature",
+  "jcr:title": "Signature",
+  "required": true,
+  "colspan": "12"
+}
+```
+
 ### Fragment reference:
 ```json
 "otp_screen": {
@@ -231,7 +265,4 @@ Minimal form.json root:
 | User wants custom, not fragment | Skip fragment check, create custom fields |
 | Multiple fragments match | Pick the one with best field coverage |
 | Can't find form file | Check `form/` folder for `<form-name>.form.json` |
-
-## Field Types Reference
-
-See [references/field-types.md](references/field-types.md) for the complete catalog of 14 valid field types with their `sling:resourceType`, `fieldType`, and key properties.
+| Signature field renders as text input | Ensure `fieldType` is `"signature"` and `sling:resourceType` is `"core/fd
